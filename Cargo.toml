@@ -11,3 +11,7 @@ num-bigint = {version = "0.5.1", features =["rand_0_10"]}
 [[bin]]
 name = "calculate_keys"
 path = "src/calculate_keys.rs"
+
+[[bin]]
+name = "main"
+path = "src/main.rs"
