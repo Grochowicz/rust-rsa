@@ -13,5 +13,9 @@ name = "calculate_keys"
 path = "src/calculate_keys.rs"
 
 [[bin]]
-name = "main"
-path = "src/main.rs"
+name = "test_gcd"
+path = "src/test_gcd.rs"
+
+[[bin]]
+name = "test_primes"
+path = "src/test_primes.rs"

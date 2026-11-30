@@ -15,12 +15,12 @@ fn mod_exp(mut a : BigUint,mut b : BigUint, md : BigUint) -> BigUint {
     return res;
 }
 
-fn miller_rabin_primality_test(n:BigUint) -> bool{
+fn miller_rabin_primality_test(n:BigUint, rng: &mut SmallRng) -> bool{
     if n.clone() <= BigUint::ONE {return false}
     else if n.clone()== BigUint::ONE+BigUint::ONE {return true}
     else if n.clone()%2.to_biguint().unwrap()== BigUint::ZERO {return false}
     else {  
-        let k = 256;
+        let k = 128;
         let mut d = n.clone();
         d = d - BigUint::ONE;
         let mut s = 0u32;
@@ -29,7 +29,6 @@ fn miller_rabin_primality_test(n:BigUint) -> bool{
             d = d/2.to_biguint().unwrap();
         }
         for _i in 0..k {
-            let mut rng = SmallRng::seed_from_u64(42);
             let a = rng.random_biguint_range(&2.to_biguint().unwrap(), &(n.clone()-BigUint::ONE));
 
             let mut x = mod_exp(a, d.clone(), n.clone());
@@ -50,19 +49,19 @@ fn miller_rabin_primality_test(n:BigUint) -> bool{
     }
 }
 
-fn random_prime() -> BigUint {
-    let mut rng = SmallRng::seed_from_u64(42);
+fn random_prime(rng: &mut SmallRng) -> BigUint {
     let mut val = BigUint::ONE;
     for i in 1..1024 {
         val = val*2.to_biguint().unwrap();
     }
     let mut x = rng.random_biguint_range(&2.to_biguint().unwrap(),&val);
-    while !miller_rabin_primality_test(x.clone()){
+    while !miller_rabin_primality_test(x.clone(),rng){
         x = rng.random_biguint_range(&2.to_biguint().unwrap(),&val);
     }
     return x;
 }
 
 pub fn gen_pair() -> (BigUint,BigUint) {
-    return (random_prime(),random_prime());
+    let mut rng = SmallRng::seed_from_u64(42);
+    return (random_prime(&mut rng),random_prime(&mut rng));
 }
