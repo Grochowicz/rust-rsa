@@ -1,8 +1,10 @@
-fn ext_gcd(a: i128, b: i128) -> (i128, i128, i128) {
-    if b == 0 {
-        return (a, 1, 0);
+use num_bigint::{BigUint, BigInt, Sign};
+
+pub fn gcd(a: BigUint, b: BigUint) -> (BigUint, BigInt, BigInt) {
+    if b == BigUint::ZERO {
+        return (a, BigInt::ONE, BigInt::ZERO);
     }
 
-    let (g,x,y) = ext_gcd(b, a%b);
-    return (g, y, x - y * (a/b));
+    let (g,x,y) = gcd(b.clone(), a.clone()%b.clone());
+    return (g.clone(), y.clone(), x.clone() - y.clone() * (BigInt::from_biguint(Sign::Plus,a.clone())/BigInt::from_biguint(Sign::Plus,b.clone())));
 }

@@ -1,8 +1,6 @@
 use std::clone;
-
 use rand::{SeedableRng, rngs::SmallRng};
 use num_bigint::{BigUint, ToBigUint, BigRng010};
-
 
 fn mod_exp(mut a : BigUint,mut b : BigUint, md : BigUint) -> BigUint {
     let mut res = BigUint::ONE;
@@ -33,10 +31,10 @@ fn miller_rabin_primality_test(n:BigUint) -> bool{
         for _i in 0..k {
             let mut rng = SmallRng::seed_from_u64(42);
             let a = rng.random_biguint_range(&2.to_biguint().unwrap(), &(n.clone()-BigUint::ONE));
-            
+
             let mut x = mod_exp(a, d.clone(), n.clone());
             // let mut x = 0;
-            
+
             for _j in 0..s {
                 let y = x.clone()*x.clone()%n.clone();
                 if y==BigUint::ONE && x != BigUint::ONE && x != n.clone()-BigUint::ONE {
@@ -65,6 +63,6 @@ fn random_prime() -> BigUint {
     return x;
 }
 
-fn gen_pair() -> (BigUint,BigUint) {
+pub fn gen_pair() -> (BigUint,BigUint) {
     return (random_prime(),random_prime());
 }
