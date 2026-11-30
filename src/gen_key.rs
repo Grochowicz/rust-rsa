@@ -1,31 +1,51 @@
 
-use rand::{Rng};
+use std::clone;
 
-fn miller_rabin_primality_test(n:u128) -> bool{
-    if n<= 1 {return false}
-    else if n==2 {return true}
-    else if n%2==0 {return false}
+use rand::{SeedableRng, rngs::SmallRng};
+use num_bigint::{BigUint, ToBigUint, BigRng010};
+
+
+fn mod_exp(mut a : BigUint,mut b : BigUint, md : BigUint) -> BigUint {
+    let mut res = BigUint::ONE;
+    while b > BigUint::ZERO {
+
+        if b.clone()%2.to_biguint().unwrap()== BigUint::ONE {
+            res = (res*a.clone())%md.clone();
+        }
+        a = (a.clone()*a.clone())%md.clone();
+        b = b/2.to_biguint().unwrap();
+    }
+    return res;
+}
+
+fn miller_rabin_primality_test(n:BigUint) -> bool{
+    if n.clone() <= BigUint::ONE {return false}
+    else if n.clone()== BigUint::ONE+BigUint::ONE {return true}
+    else if n.clone()%2.to_biguint().unwrap()== BigUint::ZERO {return false}
     else {  
-        let k = 10000;
-        let mut d = n;
-        d -= 1;
+        let k = 256;
+        let mut d = n.clone();
+        d = d - BigUint::ONE;
         let mut s = 0u32;
-        while d%2==0 {
+        while d.clone()%2.to_biguint().unwrap()==BigUint::ZERO {
             s += 1;
-            d = d/2;
+            d = d/2.to_biguint().unwrap();
         }
         for _i in 0..k {
-            let a = rand::thread_rng().gen_range(2..n-1);
-            let mut x = mod_exp::mod_exp(a, d, n);
+            let mut rng = SmallRng::seed_from_u64(42);
+            let a = rng.random_biguint_range(&2.to_biguint().unwrap(), &(n.clone()-BigUint::ONE));
+            
+            let mut x = mod_exp(a, d.clone(), n.clone());
+            // let mut x = 0;
             
             for _j in 0..s {
-                let y = x*x%n;
-                if y==1 && x != 1 && x != n-1 {
+                let y = x.clone()*x.clone()%n.clone();
+                if y==BigUint::ONE && x != BigUint::ONE && x != n.clone()-BigUint::ONE {
                     return false;
                 }
                 x = y;
             }
-            if x!=1{
+            if x!=BigUint::ONE{
                 return false;
             }
         }
@@ -33,3 +53,19 @@ fn miller_rabin_primality_test(n:u128) -> bool{
     }
 }
 
+fn random_prime() -> BigUint {
+    let mut rng = SmallRng::seed_from_u64(42);
+    let mut val = BigUint::ONE;
+    for i in 1..1024 {
+        val = val*2.to_biguint().unwrap();
+    }
+    let mut x = rng.random_biguint_range(&2.to_biguint().unwrap(),&val);
+    while !miller_rabin_primality_test(x.clone()){
+        x = rng.random_biguint_range(&2.to_biguint().unwrap(),&val);
+    }
+    return x;
+}
+
+fn gen_pair() -> (BigUint,BigUint) {
+    return (random_prime(),random_prime());
+}

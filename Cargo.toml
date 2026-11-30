@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-rand = "0.8.8"
+rand = "0.10"
 mod_exp = "1.0.1"
-num-bigint = "0.5.1"
+num-bigint = {version = "0.5.1", features =["rand_0_10"]}
 
