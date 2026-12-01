@@ -1,5 +1,8 @@
 pub mod math_helpers {
-    use num_bigint::{BigUint, BigInt, Sign, ToBigUint};
+    use num_bigint::{BigUint, BigInt, Sign, ToBigUint,BigRng010};
+    use rand::{SeedableRng, rngs::SmallRng};
+    
+    
 
     pub fn gcd(a: BigUint, b: BigUint) -> (BigUint, BigInt, BigInt) {
         if b == BigUint::ZERO {
@@ -34,11 +37,40 @@ pub mod math_helpers {
         return (x.clone(),a.clone()/x.clone());
     }
 
+    fn sqrf(x : BigUint, c : BigUint, md : BigUint) -> BigUint {
+        return (x.clone()*x.clone()%md.clone()+c.clone())%md.clone();
+    }
+
+    fn rho(n : BigUint, x0 : BigUint, c : BigUint) -> BigUint{
+        let mut x = x0.clone();
+        let mut y = x0.clone();
+        let mut g = BigUint::ONE;
+        while g == BigUint::ONE {
+            x = sqrf(x.clone(),c.clone(),n.clone());
+            y = sqrf(y.clone(),c.clone(),n.clone());
+            y = sqrf(y.clone(),c.clone(),n.clone());
+            if x>=y {
+                g = gcd(x.clone()-y.clone(), n.clone()).0;
+            }else{
+                g = gcd(y.clone()-x.clone(), n.clone()).0;
+            }
+        }
+        return g;
+    }
+
     pub fn pollard_rho(mut a : BigUint) -> (BigUint,BigUint){
+        let mut rng = SmallRng::seed_from_u64(1023);
+        let mut x0 = BigUint::from(2u32);
+        let mut c = BigUint::ONE;
+        let mut g = rho(a.clone(), x0, c);
+        while g == a {
+            x0 = rng.random_biguint_range(&BigUint::ONE,&(a.clone()-BigUint::ONE));
+            c = rng.random_biguint_range(&BigUint::ONE,&(a.clone()-BigUint::ONE));
+            g = rho(a.clone(), x0, c);
+        }
 
 
-        
-        return (BigUint::ONE,BigUint::ONE);
+        return (g.clone(),a.clone()/g.clone());
     }
 
 }
