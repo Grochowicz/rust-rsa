@@ -23,6 +23,11 @@ Criptografar o arquivo teste2.txt:
 
 
 
-Descriptografar o arquivo teste2.txt:
+Descriptografar o arquivo cypher.txt:
 
 `cargo run --bin decrypt --release`
+
+
+
+Verificar se há diferença entre a mensagem original e a recuperada:
+`diff files/teste2.txt files/out.txt`

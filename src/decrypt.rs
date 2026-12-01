@@ -33,12 +33,13 @@ fn main() {
                             println!("u: {}",u);
                             let d: BigUint = BigUint::parse_bytes(u.as_bytes(),10).unwrap();
 
-                            let out = decrypt(x, n, d);
+                            let out: BigUint = decrypt(x, n, d);
 
                             println!("Output como número: {}",out);
 
-                            /*
-                            match escrita_texto(output_arquivo.clone(), &out.to_string()) {
+                            let out_txt = String::from_utf8(out.to_bytes_be()).unwrap();
+
+                            match escrita_texto(output_arquivo.clone(), &out_txt) {
                                 Ok(()) => {
                                     println!("Escreveu out em {}.",output_arquivo);
                                 },
@@ -46,8 +47,6 @@ fn main() {
                                     println!("Erro escrita out: {}",e);
                                 }
                             }
-                            */
-
                         },
                         Err(e) => {
                             println!("Erro leitura chave privada: {}.",e);

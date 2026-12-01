@@ -15,7 +15,7 @@ fn main() {
 
     match leitura_texto(public_arquivo) {
         Ok(s) => {
-            let mut x = s.split('\n');
+            let x = s.split('\n');
             let pk = x.collect::<Vec<&str>>();
             //talvez tentar usar o from_str
             let n: BigUint = BigUint::parse_bytes(pk[0].as_bytes(),10).unwrap();
@@ -25,8 +25,8 @@ fn main() {
 
             match leitura_texto(msg_arquivo) {
                 Ok(t) => {
-                    let b = t.as_bytes();
-                    let x: BigUint = BigUint::from_bytes_be(&b);
+                    let b: &[u8] = t.as_bytes();
+                    let x: BigUint = BigUint::from_bytes_be(&b) % n.clone();
 
                     println!("Mensagem como número: {}",x);
 
