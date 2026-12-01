@@ -22,4 +22,23 @@ pub mod math_helpers {
         }
         return res;
     }
+
+    pub fn naive_factor(mut a : BigUint) -> (BigUint,BigUint){
+        let mut x =  BigUint::from(2u32);
+        // for _i in 2..1023{
+        //     x = x*BigUint::from(2u32);
+        // }
+        while a.clone() % x.clone() != BigUint::ZERO {
+            x = x+BigUint::ONE;
+        }
+        return (x.clone(),a.clone()/x.clone());
+    }
+
+    pub fn pollard_rho(mut a : BigUint) -> (BigUint,BigUint){
+
+
+        
+        return (BigUint::ONE,BigUint::ONE);
+    }
+
 }

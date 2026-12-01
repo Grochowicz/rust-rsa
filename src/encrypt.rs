@@ -22,7 +22,7 @@ fn main() {
             let e: BigUint = BigUint::parse_bytes(pk[1].as_bytes(),10).unwrap();
 
             println!("n: {} \n e: {}",n,e);
-
+            // Padding (OEAP?)
             match leitura_texto(msg_arquivo) {
                 Ok(t) => {
                     let b: &[u8] = t.as_bytes();

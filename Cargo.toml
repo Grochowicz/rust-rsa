@@ -28,3 +28,8 @@ path = "src/test_gcd.rs"
 [[bin]]
 name = "test_primes"
 path = "src/test_primes.rs"
+
+
+[[bin]]
+name = "test_factor"
+path = "src/test_factor.rs"
