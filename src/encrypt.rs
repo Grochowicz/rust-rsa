@@ -1,5 +1,5 @@
 mod rw_arquivo;
-use rw_arquivo::leitura_texto;
+use rw_arquivo::{leitura_texto,escrita_texto};
 use rust_rsa::math_helpers::mod_exp;
 
 use num_bigint::{BigUint};
@@ -11,6 +11,7 @@ fn encrypt(msg: BigUint, n: BigUint, e: BigUint) -> BigUint {
 fn main() {
     let public_arquivo: String = "./files/public_key.txt".to_string();
     let msg_arquivo: String = "./files/teste2.txt".to_string();
+    let cypher_arquivo: String = "./files/cypher.txt".to_string();
 
     match leitura_texto(public_arquivo) {
         Ok(s) => {
@@ -24,9 +25,6 @@ fn main() {
 
             match leitura_texto(msg_arquivo) {
                 Ok(t) => {
-//                    let x = t.chars().collect::<Vec<char>>()[0].to_digit(36).unwrap();
-//                    let b = t.chars().map(|c| c.to_digit(36).unwrap() as u8).collect::<Vec<u8>>();
-//                    let b = t.chars().map(|c| c.to_digit(36).unwrap() as u8).collect::<Vec<u8>>();
                     let b = t.as_bytes();
                     let x: BigUint = BigUint::from_bytes_be(&b);
 
@@ -35,10 +33,21 @@ fn main() {
                     let cypher = encrypt(x, n, e);
 
                     println!("Cifra: {}",cypher);
+
+                    match escrita_texto(cypher_arquivo.clone(), &cypher.to_string()) {
+                        Ok(()) => {
+                            println!("Escreveu cifra em {}.",cypher_arquivo);
+                        },
+                        Err(e) => {
+                            println!("Erro escrita cifra: {}",e);
+                        }
+                    }
+
                 },
                 Err(e) => {
                     println!("Erro leitura mensagem: {}",e);
                 }
+
             }
         },
         Err(e) => {

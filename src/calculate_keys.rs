@@ -28,20 +28,20 @@ fn main() {
     let public_arq: String = "./files/public_key.txt".to_string();
     let private_arq: String = "./files/private_key.txt".to_string();
 
-    match escrita_texto(public_arq, &public_key) {
+    match escrita_texto(public_arq.clone(), &public_key) {
         Ok(()) => {
-            println!("ok public");
+            println!("Escreveu chave pública em {}.",public_arq);
         },
         Err(e) => {
-            println!("erro public {}",e);
+            println!("Erro escrita chave pública: {}",e);
         }
     };
-    match escrita_texto(private_arq, &private_key) {
+    match escrita_texto(private_arq.clone(), &private_key) {
         Ok(()) => {
-            println!("ok private");
+            println!("Escreveu chave privada em {}.",private_arq);
         },
         Err(e) => {
-            println!("erro private {}",e);
+            println!("Erro escrita chave privada: {}",e);
         }
     };
 
