@@ -36,9 +36,9 @@ fn miller_rabin_primality_test(n:BigUint, rng: &mut SmallRng) -> bool{
     }
 }
 
-fn random_prime(rng: &mut SmallRng) -> BigUint {
+fn random_prime(rng: &mut SmallRng, bits: u32) -> BigUint {
     let mut val = BigUint::ONE;
-    for _i in 1..1024 {
+    for _i in 0..bits {
         val = val*2.to_biguint().unwrap();
     }
     let mut sml = val.clone()/BigUint::from(2u32);
@@ -47,15 +47,17 @@ fn random_prime(rng: &mut SmallRng) -> BigUint {
     while !miller_rabin_primality_test(x.clone(),rng){
         x = rng.random_biguint_range(&sml,&val);
     }
+//    println!("Range do primo: {} - {}",sml,val);
+    assert!(x >= sml && x <= val, "Primo fora do range esperado.");
     return x;
 }
 
-pub fn gen_pair() -> (BigUint,BigUint) {
+pub fn gen_pair(mut bits: u32) -> (BigUint,BigUint) {
     let mut rng = SmallRng::seed_from_u64(42);
-    let p1 = random_prime(&mut rng);
-    let mut p2 = random_prime(&mut rng);
+    let p1 = random_prime(&mut rng, bits);
+    let mut p2 = random_prime(&mut rng, bits);
     while p1==p2{
-        p2 = random_prime(&mut rng);
+        p2 = random_prime(&mut rng, bits);
     }
     return (p1,p2);
 }

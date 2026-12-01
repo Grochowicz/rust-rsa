@@ -4,7 +4,7 @@ mod gen_key;
 use gen_key::gen_pair;
 mod rw_arquivo;
 use rw_arquivo::escrita_texto;
-
+use std::env;
 
 fn lcm(a: BigUint, b: BigUint) -> BigUint {
     let (g,_x,_y) = gcd(a.clone(),b.clone());
@@ -12,7 +12,18 @@ fn lcm(a: BigUint, b: BigUint) -> BigUint {
 }
 
 fn main() {
-    let (p,q) = gen_pair();
+    assert_eq!(env::args().len(),2, "Somente um argumento permitido, providenciado {}",env::args().len()-1);
+    let mut bits: u32 = 1024;
+    if let arg = &env::args().collect::<Vec<String>>()[1] {
+        match u32::from_str_radix(&arg,10) {
+            Ok(x) => {bits = x},
+            Err(e) => {println!("Erro de parsing no int no argumento: {}",e)}
+        }
+    }
+    else {
+        println!("Nenhuma quantidade de bits obtida, usando {}",bits);
+    }
+    let (p,q) = gen_pair(bits);
     let n = p.clone()*q.clone();
     let l = lcm(p.clone()-BigUint::ONE,q.clone()-BigUint::ONE);
     let e = 65537.to_biguint().unwrap();
