@@ -1,6 +1,5 @@
 use num_bigint::{BigUint, ToBigUint};
-mod extended_euclid;
-use extended_euclid::gcd;
+use rust_rsa::math_helpers::gcd;
 mod gen_key;
 use gen_key::gen_pair;
 mod rw_arquivo;

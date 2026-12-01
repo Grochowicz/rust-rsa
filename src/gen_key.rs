@@ -2,18 +2,7 @@ use std::clone;
 use rand::{SeedableRng, rngs::SmallRng};
 use num_bigint::{BigUint, ToBigUint, BigRng010};
 
-fn mod_exp(mut a : BigUint,mut b : BigUint, md : BigUint) -> BigUint {
-    let mut res = BigUint::ONE;
-    while b > BigUint::ZERO {
-
-        if b.clone()%2.to_biguint().unwrap()== BigUint::ONE {
-            res = (res*a.clone())%md.clone();
-        }
-        a = (a.clone()*a.clone())%md.clone();
-        b = b/2.to_biguint().unwrap();
-    }
-    return res;
-}
+use rust_rsa::math_helpers::mod_exp;
 
 fn miller_rabin_primality_test(n:BigUint, rng: &mut SmallRng) -> bool{
     if n.clone() <= BigUint::ONE {return false}

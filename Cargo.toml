@@ -10,6 +10,10 @@ num-bigint = {version = "0.5.1", features =["rand_0_10"]}
 utf8-read = "0.4.0"
 
 [[bin]]
+name = "encrypt"
+path = "src/encrypt.rs"
+
+[[bin]]
 name = "calculate_keys"
 path = "src/calculate_keys.rs"
 
