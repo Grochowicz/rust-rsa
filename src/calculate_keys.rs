@@ -7,7 +7,7 @@ use rw_arquivo::escrita_texto;
 
 
 fn lcm(a: BigUint, b: BigUint) -> BigUint {
-    let (g,x,y) = gcd(a.clone(),b.clone());
+    let (g,_x,_y) = gcd(a.clone(),b.clone());
     a.clone() / g.clone() * b.clone()
 }
 
@@ -16,14 +16,15 @@ fn main() {
     let n = p.clone()*q.clone();
     let l = lcm(p.clone()-BigUint::ONE,q.clone()-BigUint::ONE);
     let e = 65537.to_biguint().unwrap();
-    let (g,d,_) = gcd(e.clone(),l.clone());
+    let (g,d,_y) = gcd(e.clone(),l.clone());
+    assert!(g == BigUint::ONE);
     // g é 1
     // d * e + _ * l = 1
     // d * e = 1 - _ * l
     // d * e === 1 (mod l)
     // d é inverso de e mod l
-    let public_key: String = l.to_string() + "\n" + &e.to_string() + "\n";
-    let private_key: String = d.to_string() + "\n";
+    let public_key: String = n.to_string() + "\n" + &e.to_string();
+    let private_key: String = d.to_string();
 
     let public_arq: String = "./files/public_key.txt".to_string();
     let private_arq: String = "./files/private_key.txt".to_string();

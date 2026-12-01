@@ -1,4 +1,3 @@
-use std::clone;
 use rand::{SeedableRng, rngs::SmallRng};
 use num_bigint::{BigUint, ToBigUint, BigRng010};
 
@@ -40,7 +39,7 @@ fn miller_rabin_primality_test(n:BigUint, rng: &mut SmallRng) -> bool{
 
 fn random_prime(rng: &mut SmallRng) -> BigUint {
     let mut val = BigUint::ONE;
-    for i in 1..1024 {
+    for _i in 1..1024 {
         val = val*2.to_biguint().unwrap();
     }
     let mut x = rng.random_biguint_range(&2.to_biguint().unwrap(),&val);

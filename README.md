@@ -20,3 +20,9 @@ Gerar chaves
 Criptografar o arquivo teste2.txt:
 
 `cargo run --bin encrypt --release`
+
+
+
+Descriptografar o arquivo teste2.txt:
+
+`cargo run --bin decrypt --release`

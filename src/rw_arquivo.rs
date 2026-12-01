@@ -1,9 +1,8 @@
 use std::fs::File;
-use std::io::{Read,Write};
+use std::io::{Write};
 use std::io;
 use utf8_read::Reader;
 use std::io::BufWriter;
-use std::io::BufReader;
 
 pub fn leitura_texto(arq:String) -> io::Result<String> {
     let fs = File::open(arq)?;
