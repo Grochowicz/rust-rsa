@@ -26,3 +26,21 @@ Descriptografar o arquivo cypher.txt:
 Verificar se há diferença entre a mensagem original e a recuperada:
 
 `diff files/teste2.txt files/out.txt`
+
+Rodar teste de performance (Obs: algoritmo de fatoração deve ser modificado no código)
+
+`cargo run --bin crack_keys --release`
+
+Gerar gráfico comparativo:
+
+`python3 ./src/graph_comp.py`
+
+Gerar gráfico singular (Obs: modificar código para alterar algoritmo de fatoração):
+
+`python3 ./src/graph_comp.py`
+
+Pacotes python devem ser instalados manualmente. Apenas matplotlib é utilizado. Comandos para ubuntu:
+
+`python3 -m venv env`
+`source ./env/bin/activate`
+`pip install matplotlib`

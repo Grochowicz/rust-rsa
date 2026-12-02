@@ -46,7 +46,7 @@ plt.plot(
 )
 
 plt.title(
-    "Fatoração RSA: Naive vs Pollard's Rho",
+    "Fatoração RSA: Naive vs Pollard Rho",
     fontsize=14
 )
 
