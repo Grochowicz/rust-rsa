@@ -1,5 +1,5 @@
-mod rw_arquivo;
-use rw_arquivo::{leitura_texto,escrita_texto};
+// mod rw_arquivo;
+use rust_rsa::rw_arquivo::{leitura_texto,escrita_texto};
 use rust_rsa::math_helpers::mod_exp;
 
 use num_bigint::{BigUint};

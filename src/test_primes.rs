@@ -1,9 +1,9 @@
-mod gen_key;
-use gen_key::gen_pair;
-use num_bigint::{BigUint, ToBigUint};
+
+use rust_rsa::math_helpers::gen_pair;
+
 
 fn main() {
-    let (a,b) = gen_pair();
+    let (a,b) = gen_pair(100);
     println!("{} {}", a, b);
 }
 

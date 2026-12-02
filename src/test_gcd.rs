@@ -1,5 +1,5 @@
-mod extended_euclid;
-use extended_euclid::gcd;
+
+use rust_rsa::math_helpers::gcd;
 use num_bigint::{BigUint, ToBigUint};
 
 fn main() {

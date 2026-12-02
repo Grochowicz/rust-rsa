@@ -1,11 +1,8 @@
-use num_bigint::{BigUint, ToBigUint};
-use rust_rsa::math_helpers::gcd;
-mod gen_key;
-use gen_key::gen_pair;
-mod rw_arquivo;
-use rw_arquivo::escrita_texto;
-use std::env;
 
+use num_bigint::{BigUint, ToBigUint};
+use rust_rsa::math_helpers::{gcd,gen_pair};
+use rust_rsa::rw_arquivo::escrita_texto;
+use std::env;
 fn lcm(a: BigUint, b: BigUint) -> BigUint {
     let (g,_x,_y) = gcd(a.clone(),b.clone());
     a.clone() / g.clone() * b.clone()
