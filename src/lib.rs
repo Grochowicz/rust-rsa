@@ -1,5 +1,7 @@
 pub mod math_helpers {
-    use num_bigint::{BigUint, BigInt, Sign, ToBigUint,BigRng010};
+    
+
+use num_bigint::{BigUint, BigInt, Sign,BigRng010};
     use rand::{SeedableRng, rngs::SmallRng};
     
     
@@ -16,25 +18,27 @@ pub mod math_helpers {
     pub fn mod_exp(mut a : BigUint,mut b : BigUint, md : BigUint) -> BigUint {
         let mut res = BigUint::ONE;
         while b > BigUint::ZERO {
-
-            if b.clone()%2.to_biguint().unwrap()== BigUint::ONE {
+            if b.bit(0){
                 res = (res*a.clone())%md.clone();
             }
             a = (a.clone()*a.clone())%md.clone();
-            b = b/2.to_biguint().unwrap();
+            b >>= 1; 
         }
         return res;
     }
 
-    pub fn naive_factor(mut a : BigUint) -> (BigUint,BigUint){
-        let mut x =  BigUint::from(2u32);
+    pub fn naive_factor(a : BigUint) -> (BigUint,BigUint){
+        let mut x =  BigUint::from(3u32);
+        if !a.bit(0) {
+            return (BigUint::from(2u32),a/BigUint::from(2u32));
+        }
         // for _i in 2..1023{
         //     x = x*BigUint::from(2u32);
         // }
         while a.clone() % x.clone() != BigUint::ZERO {
-            x = x+BigUint::ONE;
+            x = x+BigUint::from(2u32);
         }
-        return (x.clone(),a.clone()/x.clone());
+        return (x.clone(),a/x.clone());
     }
 
     fn sqrf(x : BigUint, c : BigUint, md : BigUint) -> BigUint {
@@ -58,7 +62,7 @@ pub mod math_helpers {
         return g;
     }
 
-    pub fn pollard_rho(mut a : BigUint) -> (BigUint,BigUint){
+    pub fn pollard_rho(a : BigUint) -> (BigUint,BigUint){
         let mut rng = SmallRng::seed_from_u64(1023);
         let mut x0 = BigUint::from(2u32);
         let mut c = BigUint::ONE;

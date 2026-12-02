@@ -33,3 +33,7 @@ path = "src/test_primes.rs"
 [[bin]]
 name = "test_factor"
 path = "src/test_factor.rs"
+
+[[bin]]
+name = "crack_keys"
+path = "src/crack_keys.rs"

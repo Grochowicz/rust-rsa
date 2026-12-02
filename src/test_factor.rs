@@ -4,7 +4,7 @@ use num_bigint::{BigUint};
 
 
 fn main() {
-    let n = BigUint::from(999999999767u128*999999999847u128);
+    let n = BigUint::from(99999999999973u128*99999999999971u128);
     // let (a,b) = naive_factor(n.clone());
     // println!("{} {}", a, b);
     let (c,d) = pollard_rho(n);
