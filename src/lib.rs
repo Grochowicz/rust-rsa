@@ -2,7 +2,7 @@ pub mod math_helpers {
     
 
     use num_bigint::{BigUint, BigInt, Sign,BigRng010,ToBigUint};
-    use rand::{SeedableRng, rngs::SmallRng};
+    use rand::{Rng, SeedableRng, rng, rngs::SmallRng};
     
     
 
@@ -127,7 +127,7 @@ pub mod math_helpers {
     }
 
     pub fn gen_pair(bits: u32) -> (BigUint,BigUint) {
-        let mut rng = SmallRng::seed_from_u64(42);
+        let mut rng = SmallRng::seed_from_u64(rng().next_u64());
         let p1 = random_prime(&mut rng, bits);
         let mut p2 = random_prime(&mut rng, bits);
         while p1==p2{

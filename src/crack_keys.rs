@@ -15,14 +15,15 @@ pub fn main(){
     let mut bits = 4;
     let mut prnt = String::from("bits, time\n");
     
-    while df <= 10000000000 && bits <= 1024 {
+    while df <= 60000000000 && bits <= 1024 {
         // println!("Started prime gen for {}", bits);
-        store(bits);
-        // println!("Finished prime gen for {}", bits);
-        let public_arquivo: String = "./files/public_key.txt".to_string();
-        match leitura_texto(public_arquivo) {
-            Ok(s) => {
-                for i_ in 1..5 {
+        for _i in 1..5 {
+            store(bits);
+            // println!("Finished prime gen for {}", bits);
+            let public_arquivo: String = "./files/public_key.txt".to_string();
+            match leitura_texto(public_arquivo) {
+                Ok(s) => {
+                    
                 let x = s.split('\n');
                 let pk = x.collect::<Vec<&str>>();
                 
@@ -33,16 +34,17 @@ pub fn main(){
                 let (_p1,_p2) = naive_factor(n);
                 let end = SystemTime::now().duration_since(UNIX_EPOCH).unwrap();
                 mf += (end-start).as_nanos();    
-            }
-            println!("Finished run {} in {}s", bits, (mf as f64)/1e9);
-            prnt += format!("{},{}\n",bits,(mf as f64) / 5.0).as_str();
-            df = mf;
-            mf = 0;
-            }           
-            Err(e) => {
-                println!("Erro leitura public key: {}",e);
+                
+                }           
+                Err(e) => {
+                    println!("Erro leitura public key: {}",e);
+                }
             }
         }
+        prnt += format!("{},{}\n",bits,(mf as f64) / 5.0).as_str();
+        df = mf;
+        mf = 0;
+        println!("Finished run {} in {}s", bits, (df as f64)/1e9);
         bits += 1;
     }
     escrita_texto("./files/report_naive.txt".to_string(), &prnt);
